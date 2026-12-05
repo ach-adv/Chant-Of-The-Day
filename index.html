@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="The sung propers of today's Mass — Introit, Gradual, Alleluia, Offertory, Communion — in square-note notation with playback, for the modern and 1962 calendars." />
+  <meta name="theme-color" content="#251238" />
   <title>Chant of the Day</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,7 +12,7 @@
   <main class="console">
     <header class="masthead">
       <h1>Chant of the Day</h1>
-      <p class="subtitle">The sung propers of today's Mass &mdash; sung by the Church across the world.</p>
+      <p class="subtitle">The sung propers of today's Mass in square notes, for the modern and 1962 calendars.</p>
       <div id="calendar-version" class="calendar-version" role="group" aria-label="Choose the liturgical calendar">
         <span class="calendar-version-label">Calendar:</span>
         <button type="button" data-version="modern" class="active">Modern</button>
@@ -83,7 +84,7 @@
           <input type="checkbox" id="verse-toggle" aria-label="Include the psalm verse and Gloria Patri, sung after the antiphon" />
           ℣ Psalm verse
         </label>
-        <button type="button" id="share-btn" class="ghost">🔗 Copy link</button>
+        <button type="button" id="share-btn" class="ghost">Copy link</button>
         <span id="share-note" class="play-note" aria-live="polite"></span>
       </div>
     </section>
@@ -142,7 +143,7 @@
           <button type="button" data-scope="chant" class="active">This chant only</button>
           <button type="button" data-scope="mass">Whole Mass</button>
         </div>
-        <button type="button" id="print-btn" class="ghost">🖨 Print</button>
+        <button type="button" id="print-btn" class="ghost">Print</button>
       </div>
       <div class="print-sheet" id="print-sheet"></div>
     </section>
@@ -158,7 +159,7 @@
     <footer class="footnotes">
       <p class="source-note" id="source-note"></p>
       <p class="draft-note">English translations are original renderings after the Douay-Rheims; melodies are public domain.</p>
-      <p class="draft-note no-print">Spotted a wrong note, broken text, or a misassigned chant? <a href="https://github.com/financeprofessormckee/Chant-Of-The-Day/issues" target="_blank" rel="noopener">Open an issue on GitHub</a> &mdash; fixes are quick.</p>
+      <p class="draft-note no-print">Spotted a wrong note, broken text, or a misassigned chant? <a href="https://github.com/financeprofessormckee/Chant-Of-The-Day/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
       <p class="draft-note no-print"><a href="sources.html">Sources & provenance</a></p>
     </footer>
   </main>

@@ -342,8 +342,38 @@ function describeSunday(day) {
 
 /* ---- Rendering ----------------------------------------------------------- */
 
+// The whole page takes the day's liturgical colour (styles.css body.color-*).
+// Both resolvers set `color`; the season default only covers a gap in the data.
+const SEASON_COLORS = { advent: "violet", lent: "violet", christmas: "white", easter: "white", ordinary: "green" };
+const LITURGICAL_COLORS = ["violet", "white", "green", "rose", "red", "black"];
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyLiturgicalColor(day) {
+  const color = LITURGICAL_COLORS.includes(day.color) ? day.color : (SEASON_COLORS[day.season] || "violet");
+  const body = document.body;
+  [...body.classList].forEach((c) => { if (/^(season|color)-/.test(c)) body.classList.remove(c); });
+  body.classList.add("season-" + day.season, "color-" + color);
+  if (themeColorMeta) {
+    themeColorMeta.content = getComputedStyle(body).getPropertyValue("--ground").trim();
+  }
+}
+
+// The segmented controls mark the chosen button with .active; mirror that to
+// aria-pressed so a screen reader hears the selection too. Watching class changes
+// covers every place that toggles .active, including buttons built later.
+const PRESSABLE = ".calendar-version button, .propers-tabs button, .mass-options button, .print-scope button[data-scope]";
+function syncPressed() {
+  document.querySelectorAll(PRESSABLE).forEach((b) => {
+    const v = b.classList.contains("active") ? "true" : "false";
+    if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v);
+  });
+}
+new MutationObserver(syncPressed).observe(document.body,
+  { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+syncPressed();
+
 function renderDayCard(day) {
-  document.body.className = "season-" + day.season + (day.color ? " color-" + day.color : "");
+  applyLiturgicalColor(day);
   // The 1962 resolver supplies a `seasonLabel` (e.g. "Septuagesima", "Time after
   // Pentecost") for display; the modern resolver omits it, so the pill is unchanged.
   const seasonName = day.seasonLabel || capitalize(day.season);
@@ -440,8 +470,8 @@ function renderChant(gabc, onReady) {
 // received tradition, not a rigid modern classification; the source article
 // itself makes the same caveat.
 const MODE_CHARACTER = {
-  I: "Mode I (gravis, “grave”) is traditionally heard as settled and weighty — a solemn, composed strength rather than excitement.",
-  II: "Mode II (tristis, “sorrowful”), the plagal partner of Mode I, is traditionally the most subdued of the eight — fitting for grief, penitence, and lament.",
+  I: "Mode I (gravis, “grave”) is traditionally heard as settled and weighty. It has a solemn and composed strength.",
+  II: "Mode II (tristis, “sorrowful”), the plagal partner of Mode I, is traditionally the most subdued of the eight. It is commonly used for moments of grief, penitence, or lament in the liturgy.",
   III: "Mode III (mysticus, “mystical”) is traditionally described as searching and intense — a mode of exalted, unsettled feeling.",
   IV: "Mode IV (harmonicus, “well-tempered”) is traditionally called “the mode without an end” for its lingering, unresolved, reflective quality.",
   V: "Mode V (laetus, “joyful”) is traditionally the brightest of the eight — confident and trumpet-like.",
@@ -571,7 +601,7 @@ function renderText(entry, fallbackFrom) {
   if (fallbackFrom) {
     fallbackNote.hidden = false;
     fallbackNote.textContent =
-      "No proper chant of its own today — showing " + entry.title + " (" + fallbackFrom + ").";
+      "No proper chant of its own today, so this shows " + entry.title + " (" + fallbackFrom + ").";
   } else {
     fallbackNote.hidden = true;
     fallbackNote.textContent = "";
@@ -1268,7 +1298,7 @@ shareBtn.addEventListener("click", async () => {
   clearTimeout(shareNoteTimer);
   try {
     await navigator.clipboard.writeText(url);
-    shareNote.textContent = "Copied!";
+    shareNote.textContent = "Link copied.";
   } catch (_) {
     prompt("Copy this link:", url);
     shareNote.textContent = "";

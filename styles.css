@@ -1,29 +1,53 @@
+/* Direction.
+   Reference object: the altar dressed for the day. The page ground is the
+   frontal in the day's liturgical colour; the score sits on it as the open
+   gradual, a cream parchment page; gold is the embroidery and carries the type
+   hierarchy on every ground. Faces: EB Garamond (OFL, vendor/fonts) for titles
+   and Latin; the system sans for controls and English running text. Signal:
+   the day's colour (--accent on the cloth, --mark on the page) for the current
+   day, the selected control and the sounding note. Dominant element: the score.
+   Liturgical colours (violet, white, green, rose, red, black) are content, not
+   decoration: they follow the vestments of the day and stay even where an
+   anti-slop scan flags them (owner decision, 2026-11-29, as in Liturgical
+   Sermons). Contrast for every ground: tools/liturgical-contrast.py, all text
+   pairs >= 8.6:1, marks on parchment >= 4.7:1. */
+
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/eb-garamond-normal-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/eb-garamond-normal-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/eb-garamond-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/eb-garamond-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 :root {
-  --ground-dark: #150a22;
-  --ground: #241038;
-  --aubergine: #3a1840;
   --gold: #d6ad60;
   --gold-soft: #ecd7a0;
+  --gold-rule: var(--gold-rule);
+  --gold-wash: var(--gold-wash);
   --parchment: #fbf6ea;
   --ink: #1c1a17;
   --cream-edge: #e4d8bd;
+  --page-rule: #8a6414;   /* controls on parchment: 4.98:1 */
   --text: #efe6f3;
+  --serif: "EB Garamond", Garamond, "Palatino Linotype", serif;
 
-  /* Liturgical-season accent, set per day by app.js (defaults to gold). */
-  --accent: var(--gold);
+  /* The day's liturgical colour, set per day by a body.color-* class from
+     app.js. --ground-* is the cloth, --accent the colour seen on the cloth,
+     --mark the same colour dark enough to read on the parchment page.
+     Default (no day: sources.html, before first render) is violet. */
+  --ground-dark: #160c24;
+  --ground: #251238;
+  --ground-glow: #3a1c52;
+  --accent: #9a8ce0;
+  --mark: #5b3f9e;
 }
 
-/* Season accents keyed off a class on <body> (set by app.js). */
-body.season-advent   { --accent: #6f63b8; }   /* violet */
-body.season-christmas{ --accent: #e6cf8f; }   /* white/gold */
-body.season-lent     { --accent: #6f63b8; }   /* violet */
-body.season-easter   { --accent: #e6cf8f; }   /* white/gold */
-body.season-ordinary { --accent: #6cae84; }   /* green */
-body.color-rose      { --accent: #d98ca6; }   /* Gaudete / Laetare */
-body.color-red       { --accent: #cf6b5c; }   /* Pentecost, martyrs */
-body.color-black     { --accent: #b9a98c; }   /* Requiem */
-body.color-white     { --accent: #e6cf8f; }   /* Solemnities & feasts */
-body.color-violet    { --accent: #6f63b8; }   /* Ash Wednesday & penitential ferias */
+body.color-violet { --ground-dark: #160c24; --ground: #251238; --ground-glow: #3a1c52; --accent: #9a8ce0; --mark: #5b3f9e; }
+body.color-white  { --ground-dark: #17130b; --ground: #241e12; --ground-glow: #3a301c; --accent: #e6cf8f; --mark: #8a6414; }
+body.color-green  { --ground-dark: #0b1710; --ground: #13261a; --ground-glow: #1e3b29; --accent: #7cc095; --mark: #2f7044; }
+body.color-red    { --ground-dark: #1c0a0b; --ground: #2c1013; --ground-glow: #46191e; --accent: #e08576; --mark: #a3262e; }
+body.color-rose   { --ground-dark: #200f17; --ground: #321824; --ground-glow: #4d2738; --accent: #e8a3bb; --mark: #b04a72; }
+/* Black: the page stays charcoal; the sounding note uses rubric red, since a
+   black mark would vanish among the black notes. */
+body.color-black  { --ground-dark: #0c0c0d; --ground: #161617; --ground-glow: #262628; --accent: #bdb7ac; --mark: #a3262e; }
 
 * { box-sizing: border-box; }
 
@@ -40,11 +64,15 @@ a {
 }
 a:hover, a:focus-visible { color: var(--gold); text-decoration-color: var(--gold); }
 
+/* One focus ring for every control, on the cloth and on the parchment. */
+:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 2px; }
+.score-card :focus-visible, .print-sheet :focus-visible { outline-color: var(--ink); }
+
 body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 50% 0%, var(--aubergine), var(--ground) 55%, var(--ground-dark) 100%);
+  background: var(--ground);
+  transition: background-color 200ms linear;
   display: flex;
   justify-content: center;
   padding: 28px 16px 48px;
@@ -65,17 +93,17 @@ body {
   width: 100%;
   max-width: 560px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(214, 173, 96, 0.28);
+  border-bottom: 1px solid var(--gold-rule);
 }
+/* The masthead names the app; the day's title below it is the larger type. */
 .masthead h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  letter-spacing: 0.5px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
   color: var(--gold-soft);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
 }
-.subtitle { margin: 8px 0 0; opacity: 0.85; font-style: italic; }
+.subtitle { margin: 4px 0 0; opacity: 0.85; font-size: 0.9rem; }
 
 /* ---- Calendar version toggle (in the masthead, on the dark page) ---- */
 .calendar-version:not([hidden]) {
@@ -86,46 +114,41 @@ body {
   flex-wrap: wrap;
   margin-top: 12px;
 }
-.calendar-version-label { font-size: 0.8rem; opacity: 0.75; letter-spacing: 0.3px; }
+.calendar-version-label { font-size: 0.8rem; opacity: 0.75; }
 .calendar-version button {
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 4px 14px;
-  border-radius: 999px;
+  padding: 4px 12px;
+  border-radius: 3px;
   background: transparent;
   color: var(--gold-soft);
-  border: 1.5px solid var(--gold);
+  border: 1px solid var(--gold);
 }
-.calendar-version button:hover { background: rgba(214, 173, 96, 0.18); }
-.calendar-version button.active { background: var(--gold); color: #1c1430; }
+@media (hover: hover) {
+  .calendar-version button:hover { background: var(--gold-wash); }
+}
+.calendar-version button.active { background: var(--gold); color: var(--ground-dark); }
 
-/* ---- Day card ---- */
+/* ---- Day heading ----
+   Sits straight on the cloth, no panel: the page colour already says the day. */
 .day-card {
   width: 100%;
   text-align: center;
-  padding: 18px 22px;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(214, 173, 96, 0.22);
-  border-top: 3px solid var(--accent);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(214, 173, 96, 0.08);
+  padding: 4px 8px 0;
 }
 .season-pill {
   display: inline-block;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #1c1430;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
 }
-.day-date { margin: 10px 0 2px; font-size: 0.9rem; opacity: 0.82; }
+.day-date { margin: 6px 0 2px; font-size: 0.9rem; opacity: 0.82; }
 .day-title {
   margin: 2px 0 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.2rem, 3.6vw, 1.6rem);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 5.5vw, 2.3rem);
+  line-height: 1.15;
   color: var(--gold-soft);
 }
 .day-link {
@@ -145,9 +168,7 @@ body {
 .day-sermons { margin: 12px auto 0; max-width: 42rem; }
 .day-sermons-label {
   margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   opacity: 0.8;
 }
 .day-sermons-list { margin: 4px 0 0; padding: 0; list-style: none; }
@@ -170,20 +191,19 @@ body {
   font: inherit;
   font-size: 0.95rem;
   padding: 6px 10px;
-  border-radius: 8px;
-  border: 1.5px solid rgba(214, 173, 96, 0.4);
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  border: 1px solid var(--gold);
+  background: var(--ground-dark);
   color: var(--text);
   max-width: 100%;
 }
 
-/* ---- Score card (cream parchment panel for the notation) ---- */
+/* ---- Score card: the open gradual, a parchment page on the cloth ---- */
 .score-card {
   width: 100%;
   background: var(--parchment);
   border: 1px solid var(--cream-edge);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 0 0 6px rgba(214, 173, 96, 0.18);
+  border-radius: 3px;
   padding: 22px 22px 14px;
 }
 .score {
@@ -200,16 +220,13 @@ body {
 /* Follow-along highlight: playback.js adds .chant-active to the notation group that
    is sounding. Each Exsurge notation group holds both the note glyph(s) and the
    lyric <text>, so tinting the group lights the note and its syllable together in
-   the season's accent colour, with a soft glow. A short transition makes the
-   highlight sweep from note to note rather than blink. */
+   the day's colour (--mark, dark enough to read on parchment). A short
+   transition makes the highlight sweep from note to note rather than blink. */
 .score .ChantNotationElement.chant-active use,
 .score .ChantNotationElement.chant-active path,
 .score .ChantNotationElement.chant-active rect,
 .score .ChantNotationElement.chant-active text {
-  fill: var(--accent);
-}
-.score .ChantNotationElement.chant-active {
-  filter: drop-shadow(0 0 2px var(--accent));
+  fill: var(--mark);
 }
 .score .ChantNotationElement use,
 .score .ChantNotationElement text,
@@ -226,12 +243,11 @@ body {
 .score .ChantNotationElement.chant-active-syllable path,
 .score .ChantNotationElement.chant-active-syllable rect,
 .score .ChantNotationElement.chant-active-syllable text {
-  fill: var(--accent);
+  fill: var(--mark);
   opacity: 0.5;
 }
 .score .ChantNotationElement.chant-active-syllable use.chant-note-active {
   opacity: 1;
-  filter: drop-shadow(0 0 2px var(--accent));
 }
 
 /* Click-to-seek (playback.js wireClicks): every clickable notation group gets a
@@ -247,7 +263,7 @@ body {
   gap: 10px 18px;
   margin-top: 10px;
   padding-top: 14px;
-  border-top: 1px dashed var(--cream-edge);
+  border-top: 1px solid var(--cream-edge);
 }
 .play-note { font-size: 0.82rem; color: #6b5d44; }
 
@@ -262,6 +278,7 @@ body {
   accent-color: var(--gold);
   width: 110px;
 }
+.tempo-control output, .tempo-control span { font-variant-numeric: tabular-nums; }
 .tempo-control #tempo-value { min-width: 4.5em; }
 .tempo-control #pitch-value { min-width: 3.5em; }
 .tempo-control #volume-value { min-width: 3em; }
@@ -283,19 +300,19 @@ body {
   flex-wrap: wrap;
   margin-bottom: 14px;
   padding-bottom: 12px;
-  border-bottom: 1px dashed var(--cream-edge);
+  border-bottom: 1px solid var(--cream-edge);
 }
 .mass-options button {
   font-size: 0.8rem;
   font-weight: 600;
   padding: 5px 13px;
-  border-radius: 999px;
+  border-radius: 3px;
   background: transparent;
   color: #6b4a2e;
-  border: 1.5px solid var(--gold);
+  border: 1px solid var(--page-rule);
 }
-.mass-options button:hover { background: rgba(214, 173, 96, 0.18); }
-.mass-options button.active { background: var(--gold); color: #1c1430; }
+.mass-options button:hover { background: var(--gold-wash); }
+.mass-options button.active { background: var(--page-rule); color: var(--parchment); }
 
 /* ---- Proper selector (Introit / Gradual / Alleluia|Tract / Offertory / Communion) ---- */
 .propers-tabs {
@@ -305,26 +322,26 @@ body {
   flex-wrap: wrap;
   margin-bottom: 14px;
   padding-bottom: 12px;
-  border-bottom: 1px dashed var(--cream-edge);
+  border-bottom: 1px solid var(--cream-edge);
 }
 .propers-tabs button {
   font-size: 0.8rem;
   font-weight: 600;
   padding: 5px 13px;
-  border-radius: 999px;
+  border-radius: 3px;
   background: transparent;
   color: #6b4a2e;
-  border: 1.5px solid var(--gold);
+  border: 1px solid var(--page-rule);
 }
-.propers-tabs button:hover { background: rgba(214, 173, 96, 0.18); }
-.propers-tabs button.active { background: var(--gold); color: #1c1430; }
+.propers-tabs button:hover { background: var(--gold-wash); }
+.propers-tabs button.active { background: var(--page-rule); color: var(--parchment); }
 
 /* ---- Buttons ---- */
 button {
   font-size: 1rem;
   font-weight: 600;
   border: none;
-  border-radius: 9px;
+  border-radius: 3px;
   cursor: pointer;
   transition: transform 0.05s ease, filter 0.15s ease, background 0.15s ease;
 }
@@ -333,17 +350,21 @@ button:active { transform: translateY(1px); }
 button.ghost {
   background: transparent;
   color: #6b4a2e;
-  border: 1.5px solid var(--gold);
+  border: 1px solid var(--page-rule);
   padding: 7px 14px;
 }
-button.ghost:hover { background: rgba(214, 173, 96, 0.18); }
+button.ghost:hover { background: var(--gold-wash); }
 button.ghost:disabled { opacity: 0.5; cursor: default; }
+/* The Print-view and date-jump controls sit on the cloth, not the parchment. */
+.print-controls button.ghost, .jump button.ghost { color: var(--gold-soft); border-color: var(--gold); }
+input:disabled, input:disabled + * { cursor: default; }
+label:has(> input:disabled) { opacity: 0.55; }
 
 /* ---- Introit text ---- */
 .introit-text { width: 100%; text-align: center; max-width: 600px; }
 .introit-latin {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--serif);
   font-size: 1.15rem;
   line-height: 1.5;
   color: var(--gold-soft);
@@ -352,13 +373,11 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
 .verse-block {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px dashed var(--cream-edge);
+  border-top: 1px solid var(--cream-edge);
 }
 .verse-label {
   margin: 0 0 4px;
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
   color: var(--gold-soft);
   opacity: 0.75;
 }
@@ -368,8 +387,6 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
 .introit-mode {
   margin: 10px 0 0;
   font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
   opacity: 0.78;
 }
 
@@ -387,7 +404,7 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
 .sequence-stanza { margin: 0; }
 .sequence-stanza-latin {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--serif);
   font-size: 1.08rem;
   line-height: 1.45;
   color: var(--gold-soft);
@@ -407,7 +424,7 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--gold-soft);
   opacity: 0.85;
   padding: 4px 0;
 }
@@ -422,7 +439,7 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--gold-soft);
   opacity: 0.85;
   padding: 4px 0;
 }
@@ -432,14 +449,12 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
 .oration-block h3 {
   margin: 0 0 4px;
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
   color: var(--gold-soft);
   opacity: 0.75;
 }
 .oration-latin {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--serif);
   font-size: 1rem;
   line-height: 1.5;
   color: var(--gold-soft);
@@ -460,8 +475,8 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
 .jump input[type="date"] {
   font: inherit;
   padding: 6px 10px;
-  border-radius: 8px;
-  border: 1.5px solid rgba(214, 173, 96, 0.4);
+  border-radius: 3px;
+  border: 1px solid var(--gold);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text);
 }
@@ -485,19 +500,15 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
 }
 .prose-lede {
   font-size: 1.02rem;
-  padding: 16px 20px;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(214, 173, 96, 0.22);
-  border-top: 3px solid var(--accent);
+  padding: 0 0 6px;
 }
 .prose h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--serif);
   font-size: clamp(1.15rem, 3.2vw, 1.4rem);
   color: var(--gold-soft);
   margin: 34px 0 10px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(214, 173, 96, 0.28);
+  border-bottom: 1px solid var(--gold-rule);
 }
 .prose p { margin: 0 0 12px; }
 .prose ul { margin: 0 0 14px; padding-left: 22px; }
@@ -509,8 +520,7 @@ button.ghost:disabled { opacity: 0.5; cursor: default; }
   font-size: 0.9rem;
   color: var(--gold-soft);
   background: rgba(0, 0, 0, 0.28);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
+  border-radius: 3px;
   padding: 10px 14px;
   margin: 0 0 14px;
 }
@@ -572,8 +582,7 @@ body.print-mode .footnotes {
   background: var(--parchment);
   color: var(--ink);
   border: 1px solid var(--cream-edge);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 0 0 6px rgba(214, 173, 96, 0.18);
+  border-radius: 3px;
   padding: 26px 24px 20px;
 }
 .print-masthead {

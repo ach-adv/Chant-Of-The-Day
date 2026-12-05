@@ -222,6 +222,9 @@ source corrections, and wrong-note reports are all useful.
   `gabc-to-abc.js` from the earlier organ-playback approach.
 - `vendor/calendar-core.js`: the 1962 sermon calendar from Sermones per annum,
   copied unchanged so both sites list the same sermons on the same date.
+- `vendor/fonts/`: [EB Garamond](https://github.com/octaviopardo/EBGaramond12),
+  the face for titles and Latin text. **SIL Open Font License 1.1** (see
+  `vendor/fonts/OFL.txt`).
 
 ---
 
