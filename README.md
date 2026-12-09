@@ -131,6 +131,11 @@ python -m http.server 8767
 then open <http://localhost:8767/>. (Opening `index.html` straight from disk also
 works, since the data is loaded as scripts, not fetched.)
 
+### Test GABC-to-ABC conversion
+
+Run `node tests/gabc-to-abc-tests.cjs` from the repository root. The test uses
+three bundled chant scores to check the legacy converter's pitch sequences.
+
 ---
 
 ## Adding or fixing chant data
