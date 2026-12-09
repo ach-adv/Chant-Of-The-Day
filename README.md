@@ -131,11 +131,6 @@ python -m http.server 8767
 then open <http://localhost:8767/>. (Opening `index.html` straight from disk also
 works, since the data is loaded as scripts, not fetched.)
 
-### Test GABC-to-ABC conversion
-
-Run `node tests/gabc-to-abc-tests.cjs` from the repository root. The test uses
-three bundled chant scores to check the legacy converter's pitch sequences.
-
 ---
 
 ## Adding or fixing chant data
@@ -230,6 +225,13 @@ source corrections, and wrong-note reports are all useful.
 - `vendor/fonts/`: [EB Garamond](https://github.com/octaviopardo/EBGaramond12),
   the face for titles and Latin text. **SIL Open Font License 1.1** (see
   `vendor/fonts/OFL.txt`).
+
+---
+
+## Test GABC-to-ABC conversion
+
+Run `node tests/gabc-to-abc-tests.cjs` from the repository root. The test uses
+three bundled chant scores to check the legacy converter's pitch sequences.
 
 ---
 
